@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>conan. TV 1225 话</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;background:#0F1B2D;color:#DCE4EF;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:48px 0 22px;text-align:center;border-bottom:1.5px solid #C8102E}
+.bow{font-size:.6rem;letter-spacing:.42em;color:#8A9AB5;font-family:Courier New,monospace}
+h1{font-size:2.2rem;font-weight:800;margin:10px 0 0;letter-spacing:.04em;color:#FFF}
+h1 .r{color:#C8102E}
+.sub{font-size:.76rem;color:#8A9AB5;margin-top:4px}
+.truth{font-size:.6rem;color:#5E7392;letter-spacing:.3em;margin-top:8px}
+.band{display:flex;justify-content:center;gap:26px;padding:14px 0 0}
+.bdit .v{font-size:1.4rem;color:#C8102E}
+.bdit .k{font-size:.55rem;color:#8A9AB5;letter-spacing:.2em;font-family:Courier New,monospace}
+.pbar{width:min(300px,68vw);height:3px;background:#1B2A42;border-radius:2px;margin:13px auto 0;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,#8A1424,#C8102E);border-radius:2px;transition:.4s;width:0}
+.mile{font-size:.6rem;color:#5E7392;margin-top:6px;font-family:Courier New,monospace;letter-spacing:.14em}
+.rng{margin:14px auto 0;display:block;background:transparent;border:1.5px solid #C8102E;color:#E86A78;border-radius:99px;font-size:.74rem;font-family:inherit;font-weight:700;padding:9px 24px;cursor:pointer;letter-spacing:.1em}
+.srch{margin:12px auto 0;display:flex;max-width:400px}
+.srch input{flex:1;background:#16233A;border:1.5px solid #24344E;border-radius:10px 0 0 10px;color:#E5EBF5;font-size:16px;font-family:inherit;padding:10px 14px;outline:none}
+.srch input:focus{border-color:#C8102E}
+.srch button{background:#C8102E;border:0;color:#FFF;border-radius:0 10px 10px 0;padding:0 16px;font-weight:800;cursor:pointer}
+/* 年度 */
+.sect{margin-top:22px}
+.sh2{display:flex;align-items:baseline;gap:10px}
+.sh2 .y{font-size:1.02rem;font-weight:800;color:#FFF}
+.sh2 .rc{margin-left:auto;font-size:.58rem;color:#8A9AB5;font-family:Courier New,monospace}
+/* 格子墙 */
+.wall{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.cell{width:32px;height:32px;border-radius:5px;background:#16233A;border:1px solid #24344E;font-size:.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5E7392;cursor:pointer;font-family:Courier New,monospace;line-height:1.2}
+.cell.lit{background:#C8102E;border-color:#C8102E;color:#FFF}
+.cell.god{border-color:#E3B93B;box-shadow:0 0 0 1px #E3B93B66}
+.cell.god::after{content:'★';font-size:.45rem;color:#E3B93B}
+.cell.god.lit::after{color:#FFD97A}
+.cell.ghost{opacity:.35}
+/* sheet */
+.sheet{position:fixed;inset:0;background:#00000066;z-index:70;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .inner{background:#16233A;width:100%;border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));border-top:2px solid #C8102E}
+.sheet .no{font-size:.6rem;color:#8A9AB5;font-family:Courier New,monospace;letter-spacing:.18em}
+.sheet h3{font-size:1.02rem;font-weight:800;color:#FFF;margin:6px 0 2px}
+.sheet .gd{font-size:.68rem;color:#E3B93B;margin-bottom:8px}
+.sheet .acts{display:flex;gap:10px;margin-top:14px}
+.abtn{flex:1;border:0;border-radius:99px;font-size:.8rem;font-weight:800;padding:12px;font-family:inherit;cursor:pointer}
+.abtn.main{background:#C8102E;color:#FFF}
+.abtn.gh{background:#1E2D48;color:#8A9AB5}
+/* 徽章 */
+.badges{margin-top:34px;text-align:center;border-top:1.5px solid #24344E;padding-top:24px}
+.badges h3{font-size:.9rem;font-weight:800;color:#8A9AB5;letter-spacing:.26em}
+.brow{display:flex;gap:11px;justify-content:center;margin-top:15px;flex-wrap:wrap}
+.bdg{width:70px;height:70px;border-radius:50%;border:1.4px solid #24344E;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4E617E;font-size:.46rem;font-family:Courier New,monospace}
+.bdg .bi{font-size:.95rem;color:#5E7392}
+.bdg.lit{border-color:#C8102E;color:#E86A78;background:rgba(200,16,46,.1)}
+.bdg.lit .bi{color:#C8102E}
+.foot{text-align:center;padding:30px 0 0;border-top:1px solid #1B2A42;margin-top:36px}
+.foot p{font-size:.56rem;color:#4E617E;line-height:2.2;letter-spacing:.06em}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(12px);background:#C8102E;color:#FFF;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="bow">MEITANTEI CONAN · TV ANIME</div>
+  <h1>柯南<span class="r">TV 1225</span>话</h1>
+  <div class="sub">1996 年 1 月 6 日开播——三十年 · 真相只有一个</div>
+  <div class="truth">「真実はいつも一つ！」</div>
+  <div class="band">
+   <div class="bdit"><div class="v" id="cSeen">0</div><div class="k">已看过</div></div>
+   <div class="bdit"><div class="v">1225</div><div class="k">总话数</div></div>
+   <div class="bdit"><div class="v" id="cGod">0</div><div class="k">神回</div></div>
+  </div>
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <div class="mile" id="mile"></div>
+  <button class="rng" onclick="tonight()">🎲 随机补一话没看过的</button>
+  <div class="srch"><input id="q" placeholder="搜集名，如：月光" inputmode="search"><button onclick="search()">🔍</button></div>
+ </header>
+ <div id="listview"></div>
+ <div class="badges">
+  <h3>ERAS · 年代章</h3>
+  <div class="brow" id="brow"></div>
+ </div>
+ <div class="foot">
+  <p>话数与标题据 Conanpedia 官方编号列表（TV1–1225，2026-11-26 更新）<br>编号为日本官方口径（与国内平台拆分编号略有出入）· 神回星标只标高置信主线<br>★ = 主线大事件 · <span style="color:#C8102E">conan.</span></p>
+ </div>
+</div>
+<div class="sheet" id="sh" onclick="if(event.target===this)closeSheet()">
+ <div class="inner">
+  <div class="no" id="sNo"></div>
+  <h3 id="sT"></h3>
+  <div class="gd" id="sG"></div>
+  <div class="acts">
+   <button class="abtn main" id="sM" onclick="markCur()">✓ 看过这话</button>
+   <button class="abtn gh" onclick="closeSheet()">收起</button>
+  </div>
+ </div>
+</div>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script>
+var KEY='conan_seen';
+var SEEN={};
+try{SEEN=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(SEEN))}
+var YEARS=[...new Set(EPS.map(function(e){return e.y}))];
+var GODN=EPS.filter(function(e){return e.g}).map(function(e){return e.n});
+$('listview').innerHTML=YEARS.map(function(y){
+ var list=EPS.filter(function(e){return e.y===y});
+ return '<div class="sect" id="yr'+y+'"><div class="sh2"><span class="y">'+y+'</span><span class="rc">'+list.length+' 话</span></div>'
+  +'<div class="wall">'+list.map(function(e){return cell(e)}).join('')+'</div></div>';
+}).join('');
+function cell(e){
+ var is=!!SEEN[e.n];
+ return '<span class="cell'+(is?' lit':'')+(e.g?' god':'')+'" id="c'+e.n+'" onclick="openSheet('+e.n+')">'+e.n+'</span>';
+}
+var CUR=0;
+function openSheet(n){
+ CUR=n;var e=EPS[n-1];
+ $('sNo').textContent='TV '+e.n+' 话 · '+e.y+' 年';
+ $('sT').textContent=e.t;
+ $('sG').textContent=e.g?('★ '+e.g):'';
+ $('sM').textContent=SEEN[n]?'✓ 已看过 · 点亮中':'✓ 看过这话';
+ $('sM').style.background=SEEN[n]?'#1E2D48':'#C8102E';
+ $('sM').style.color=SEEN[n]?'#8A9AB5':'#FFF';
+ $('sh').classList.add('on');
+}
+function closeSheet(){$('sh').classList.remove('on')}
+function markCur(){
+ if(SEEN[CUR]){delete SEEN[CUR]}else{SEEN[CUR]=1}
+ save();rerender();openSheet(CUR);
+ var e=EPS[CUR-1];
+ toast(SEEN[CUR]?('🔍 TV'+CUR+' '+e.t):'已取消');
+}
+function rerender(){
+ document.querySelectorAll('.cell').forEach(function(el){
+  var n=parseInt(el.id.slice(1));
+  el.classList.toggle('lit',!!SEEN[n]);
+ });
+ counts();
+}
+function counts(){
+ var n=Object.keys(SEEN).length;
+ var g=GODN.filter(function(x){return SEEN[x]}).length;
+ $('cSeen').textContent=n;$('cGod').textContent=g+' / '+GODN.length;
+ $('pf').style.width=(n/1225*100)+'%';
+ var nxt=Math.ceil((n+1)/100)*100;var nn=nxt-1;
+ if(n>=1225){$('mile').textContent='🔍 1225 全看 · 真相只有一个'}else{$('mile').textContent='下一里程碑：第 '+nxt+' 话 · 还差 '+(nxt-n)+' 话'}
+ badges();
+}
+function badges(){
+ var defs=[
+  ['96-99','1996','96–99年',196,199],['00-04','2000','00–04年',200,204],['05-09','2005','05–09年',205,209],
+  ['10-14','2010','10–14年',210,214],['15-19','2015','15–19年',215,219],['20-26','2020','20–26年',220,226]
+ ];
+ var html=defs.map(function(d){
+  var got=EPS.filter(function(e){return e.y>=1996+d[3]&&e.y<=1996+d[4]&&SEEN[e.n]}).length;
+  var tot=EPS.filter(function(e){return e.y>=1996+d[3]&&e.y<=1996+d[4]}).length;
+  return '<div class="bdg'+(got>=tot?' lit':'')+'"><span class="bi">'+d[0]+'</span><span>'+d[2]+'全看</span></div>';
+ }).join('');
+ var fin=Object.keys(SEEN).length>=1225?'<div class="bdg lit"><span class="bi">🔍</span><span>真相只有一个</span></div>':'<div class="bdg"><span class="bi">🔍</span><span>真相只有一个</span></div>';
+ $('brow').innerHTML=html+fin;
+}
+function tonight(){
+ var un=EPS.filter(function(e){return !SEEN[e.n]});
+ if(!un.length){toast('🔍 1225 话全部看完');return}
+ var e=un[Math.floor(Math.random()*un.length)];
+ var el=$('c'+e.n);
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ openSheet(e.n);
+}
+function search(){
+ var q=$('q').value.trim();if(!q)return;
+ var hit=EPS.find(function(e){return e.t.indexOf(q)>=0});
+ if(!hit){toast('没找到含「'+q+'」的话');return}
+ document.querySelectorAll('.sect').forEach(function(s){s.style.display=''});
+ var el=$('c'+hit.n);
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ openSheet(hit.n);
+}
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter')search()});
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
+counts();
+</script>
+</body>
+</html>
